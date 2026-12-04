@@ -30,6 +30,7 @@ public class OreFarmingDevice {
 
         // Register event handlers
         RegisterEventHandler.registerGameObjects(modEventBus);
+        modEventBus.addListener(ModDataGenerator::gatherDataRegistryEntries);
         modEventBus.addListener(ModDataGenerator::gatherData);
 
         // Register optional data pack handlers
