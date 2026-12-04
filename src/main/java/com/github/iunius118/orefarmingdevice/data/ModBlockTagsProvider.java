@@ -31,7 +31,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     private TagAppender<Block> addBlocks(TagAppender<Block> appender, Block... blocks) {
         Arrays.stream(blocks)
-                .map(b -> BuiltInRegistries.BLOCK.wrapAsHolder(b).getKey())
+                .map(b -> BuiltInRegistries.BLOCK.wrapAsHolder(b).keyOrNull())
                 .filter(Objects::nonNull)
                 .forEach(appender::add);
         return appender;

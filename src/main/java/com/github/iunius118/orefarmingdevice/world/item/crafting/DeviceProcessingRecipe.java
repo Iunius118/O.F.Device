@@ -3,12 +3,11 @@ package com.github.iunius118.orefarmingdevice.world.item.crafting;
 import com.github.iunius118.orefarmingdevice.loot.OFDeviceLootCondition;
 import com.github.iunius118.orefarmingdevice.loot.OFDeviceLootTables;
 import com.github.iunius118.orefarmingdevice.world.item.ModItems;
-import com.mojang.datafixers.util.Unit;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -23,7 +22,7 @@ import net.minecraft.world.level.Level;
  */
 public class DeviceProcessingRecipe extends AbstractCookingRecipe {
     public static final MapCodec<DeviceProcessingRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(
-            (instance) -> instance.group(Codec.EMPTY.forGetter(_ -> Unit.INSTANCE)).apply(instance, _ -> new DeviceProcessingRecipe())
+            (instance) -> instance.group(RecordCodecBuilder.stable(Unit.INSTANCE)).apply(instance, _ -> new DeviceProcessingRecipe())
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, DeviceProcessingRecipe> STREAM_CODEC = StreamCodec.of(
             (_, _) -> {}, (_) -> new DeviceProcessingRecipe()

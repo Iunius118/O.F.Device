@@ -35,8 +35,8 @@ public class CobblestoneDeviceTest {
         var testFunctionRegister = DeferredRegister.create(Registries.TEST_FUNCTION, OreFarmingDevice.MOD_ID);
         TEST_FUNCTIONS.clear();
 
-        TEST_FUNCTIONS.add(testFunctionRegister.register("c_device_shallow", () -> getCobblestoneDeviceTest(true)).getKey());
-        TEST_FUNCTIONS.add(testFunctionRegister.register("c_device_deep", () -> getCobblestoneDeviceTest(false)).getKey());
+        TEST_FUNCTIONS.add(testFunctionRegister.register("c_device_shallow", () -> getCobblestoneDeviceTest(true)).key());
+        TEST_FUNCTIONS.add(testFunctionRegister.register("c_device_deep", () -> getCobblestoneDeviceTest(false)).key());
 
         testFunctionRegister.register(modEventBus);
     }
