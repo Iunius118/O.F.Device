@@ -15,7 +15,7 @@ O.F.Device is a Minecraft mod to add devices for farming ores.
 
 ## Description
 
-Version 15.0.1
+Version 15.0.2
 
 ### OF Device (ＯＦ装置)
 
