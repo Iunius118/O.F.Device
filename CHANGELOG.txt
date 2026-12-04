@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [15.0.2 NeoForge]
+### Changed
+- Require NeoForge 26.3.0.76+.
+
+### Fixed
+- Fix crash caused by NoSuchFieldError during mod config registration.
+
 ## [15.0.1 NeoForge]
 ### Fixed
 - Fix fuel consumption of devices.
