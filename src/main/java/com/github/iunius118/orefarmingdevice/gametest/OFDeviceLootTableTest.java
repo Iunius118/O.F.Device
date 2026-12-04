@@ -84,7 +84,7 @@ public class OFDeviceLootTableTest {
 
         // Test
         final int expectedProductCount = (int) ((lootTable.getMaterial().is(ModItems.COBBLESTONE_FEEDER) ? 2 : 4)
-                / OreFarmingDeviceConfig.SERVER.getDeviceProcessingSpeed().getMultiplier());
+                / OreFarmingDeviceConfig.SYNCED.getDeviceProcessingSpeed().getMultiplier());
         final int tick = device.getTotalProcessingTime() * expectedProductCount;
         helper.runAfterDelay(tick, () -> {
             // Check products

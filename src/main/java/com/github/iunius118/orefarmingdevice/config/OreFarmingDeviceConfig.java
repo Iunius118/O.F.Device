@@ -6,32 +6,36 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class OreFarmingDeviceConfig {
-    public static class Server {
+    public static class Synced {
         public final ModConfigSpec.BooleanValue isCobblestoneFeederAvailable;
         public final ModConfigSpec.BooleanValue canAccelerateProcessingSpeedByMod;
         public final ModConfigSpec.BooleanValue canIncreaseFuelConsumptionByMod;
         public final ModConfigSpec.BooleanValue isFarmingEfficiencyEnabled;
         public final ModConfigSpec.EnumValue<OFDeviceProcessingSpeed> deviceProcessingSpeed;
 
-        Server(ModConfigSpec.Builder builder) {
-            builder.comment("O.F.Device's game server-side settings.").push("server");
+        Synced(ModConfigSpec.Builder builder) {
+            builder.comment("Server-side configuration for O.F.Device mod, synchronized from the server to clients.")
+                    .push("server");
 
             isCobblestoneFeederAvailable = builder
-                    .comment("===========================================================",
+                    .comment(
+                            "===========================================================",
                             "isCobblestoneFeederAvailable as boolean",
                             "  Whether OF C Feeders are available for devices.",
                             "  Default: true")
                     .define("isCobblestoneFeederAvailable", true);
 
             isFarmingEfficiencyEnabled = builder
-                    .comment("===========================================================",
+                    .comment(
+                            "===========================================================",
                             "enableFarmingEfficiency as boolean",
                             "  Whether mobs around device increase farming efficiency of device.",
                             "  Default: true")
                     .define("enableFarmingEfficiency", true);
 
             canAccelerateProcessingSpeedByMod = builder
-                    .comment("===========================================================",
+                    .comment(
+                            "===========================================================",
                             "accelerateProcessingSpeedByMod as boolean",
                             "  Whether to accelerate processing speed of device by modification.",
                             "         Production time       ",
@@ -43,7 +47,8 @@ public class OreFarmingDeviceConfig {
                     .define("accelerateProcessingSpeedByMod", true);
 
             canIncreaseFuelConsumptionByMod = builder
-                    .comment("===========================================================",
+                    .comment(
+                            "===========================================================",
                             "increaseFuelConsumptionByMod as boolean",
                             "  Whether to increase fuel consumption of device by modification.",
                             "         Fuel Consumption      ",
@@ -55,7 +60,8 @@ public class OreFarmingDeviceConfig {
                     .define("increaseFuelConsumptionByMod", true);
 
             deviceProcessingSpeed = builder
-                    .comment("===========================================================",
+                    .comment(
+                            "===========================================================",
                             "deviceProcessingSpeed as a string of \"HALF\", \"NORMAL\", or \"DOUBLE\"",
                             "  Processing speed multiplier of OF Devices.",
                             "  Options: HALF (x0.5), NORMAL (x1), DOUBLE (x2)",
@@ -66,32 +72,37 @@ public class OreFarmingDeviceConfig {
         }
 
         public boolean isCobblestoneFeederAvailable() {
-            return SERVER_SPEC.isLoaded() ? isCobblestoneFeederAvailable.get() : isCobblestoneFeederAvailable.getDefault();
+            return SYNCED_SPEC.isLoaded() ?
+                    isCobblestoneFeederAvailable.get() : isCobblestoneFeederAvailable.getDefault();
         }
 
         public boolean canAccelerateProcessingSpeedByMod() {
-            return SERVER_SPEC.isLoaded() ? canAccelerateProcessingSpeedByMod.get() : canAccelerateProcessingSpeedByMod.getDefault();
+            return SYNCED_SPEC.isLoaded() ?
+                    canAccelerateProcessingSpeedByMod.get() : canAccelerateProcessingSpeedByMod.getDefault();
         }
 
         public boolean canIncreaseFuelConsumptionByMod() {
-            return SERVER_SPEC.isLoaded() ? canIncreaseFuelConsumptionByMod.get() : canIncreaseFuelConsumptionByMod.getDefault();
+            return SYNCED_SPEC.isLoaded() ?
+                    canIncreaseFuelConsumptionByMod.get() : canIncreaseFuelConsumptionByMod.getDefault();
         }
 
         public boolean isFarmingEfficiencyEnabled() {
-            return SERVER_SPEC.isLoaded() ? isFarmingEfficiencyEnabled.get() : isFarmingEfficiencyEnabled.getDefault();
+            return SYNCED_SPEC.isLoaded() ?
+                    isFarmingEfficiencyEnabled.get() : isFarmingEfficiencyEnabled.getDefault();
         }
 
         public OFDeviceProcessingSpeed getDeviceProcessingSpeed() {
-            return SERVER_SPEC.isLoaded() ? deviceProcessingSpeed.get() : deviceProcessingSpeed.getDefault();
+            return SYNCED_SPEC.isLoaded() ?
+                    deviceProcessingSpeed.get() : deviceProcessingSpeed.getDefault();
         }
     }
 
-    public static final ModConfigSpec SERVER_SPEC;
-    public static final Server SERVER;
+    public static final ModConfigSpec SYNCED_SPEC;
+    public static final Synced SYNCED;
 
     static {
-        final Pair<Server, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Server::new);
-        SERVER_SPEC = specPair.getRight();
-        SERVER = specPair.getLeft();
+        final Pair<Synced, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Synced::new);
+        SYNCED_SPEC = specPair.getRight();
+        SYNCED = specPair.getLeft();
     }
 }

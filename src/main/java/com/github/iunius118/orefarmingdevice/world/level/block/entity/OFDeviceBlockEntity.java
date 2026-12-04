@@ -91,21 +91,21 @@ public class OFDeviceBlockEntity extends AbstractFurnaceBlockEntity {
 
     public int getTotalProcessingTime() {
         // Get processing time based on configuration and device type
-        int processingTime = OreFarmingDeviceConfig.SERVER.canAccelerateProcessingSpeedByMod()
+        int processingTime = OreFarmingDeviceConfig.SYNCED.canAccelerateProcessingSpeedByMod()
                 ? type.getTotalProcessingTime() : OFDeviceType.MOD_0.getTotalProcessingTime();
-        float speedMultiplier = OreFarmingDeviceConfig.SERVER.getDeviceProcessingSpeed().getMultiplier();
+        float speedMultiplier = OreFarmingDeviceConfig.SYNCED.getDeviceProcessingSpeed().getMultiplier();
         return (int) (processingTime * speedMultiplier);
     }
 
     public int getFuelConsumption(boolean isFuelConsumptionDoubled) {
         // Get fuel consumption based on configuration and device type
-        int fuel = OreFarmingDeviceConfig.SERVER.canIncreaseFuelConsumptionByMod()
+        int fuel = OreFarmingDeviceConfig.SYNCED.canIncreaseFuelConsumptionByMod()
                 ? type.getFuelConsumption() : OFDeviceType.MOD_0.getFuelConsumption();
         return isFuelConsumptionDoubled ? fuel * 2 : fuel;
     }
 
     public float getFarmingEfficiency() {
-        return OreFarmingDeviceConfig.SERVER.isFarmingEfficiencyEnabled()
+        return OreFarmingDeviceConfig.SYNCED.isFarmingEfficiencyEnabled()
                 ? farmingEfficiency : 0F;
     }
 

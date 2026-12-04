@@ -25,7 +25,8 @@ public class OreFarmingDevice {
         // Register mod lifecycle event handlers
 
         // Register config handlers
-        modContainer.registerConfig(ModConfig.Type.SERVER, OreFarmingDeviceConfig.SERVER_SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, OreFarmingDeviceConfig.SYNCED_SPEC
+                , "orefarmingdevice-server.toml" /* Revert this file rename in the next major update for 26.4 */);
 
         // Register event handlers
         RegisterEventHandler.registerGameObjects(modEventBus);
