@@ -25,17 +25,9 @@ public class CobblestoneDeviceMenu extends AbstractContainerMenu {
         this.container = inventory;
         this.data = dataAccess;
         this.level = playerInventory.player.level();
+
         this.addSlot(new CobblestoneDeviceResultSlot(inventory, 0, 80, 20));
-
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 51 + i * 18));
-            }
-        }
-
-        for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 109));
-        }
+        this.addStandardInventorySlots(playerInventory, 8, 51);
 
         this.addDataSlots(dataAccess);
     }

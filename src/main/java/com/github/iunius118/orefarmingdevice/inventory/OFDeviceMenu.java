@@ -3,7 +3,6 @@ package com.github.iunius118.orefarmingdevice.inventory;
 import com.github.iunius118.orefarmingdevice.loot.OFDeviceLootCondition;
 import com.github.iunius118.orefarmingdevice.loot.OFDeviceLootTables;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,19 +26,11 @@ public class OFDeviceMenu extends AbstractContainerMenu {
         this.container = inventory;
         this.data = dataAccess;
         this.level = playerInventory.player.level();
-        this.addSlot(new Slot(inventory, 0, 108, 17));
+
+        this.addSlot(new Slot(inventory, 0, 108, 17, Slot.Section.INPUT));
         this.addSlot(new FuelSlot(this, inventory, 1, 56, 35));
         this.addSlot(new FurnaceResultSlot(playerInventory.player, inventory, 2, 108, 53));
-
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
-            }
-        }
-
-        for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 142));
-        }
+        this.addStandardInventorySlots(playerInventory, 8, 84);
 
         this.addDataSlots(dataAccess);
     }
@@ -113,7 +104,7 @@ public class OFDeviceMenu extends AbstractContainerMenu {
     public float getBurnProgress() {
         int i = this.data.get(2);
         int j = this.data.get(3);
-        return j != 0 && i != 0 ? Mth.clamp((float)i / (float)j, 0.0F, 1.0F) : 0.0F;
+        return j != 0 && i != 0 ? Math.clamp((float)i / (float)j, 0.0F, 1.0F) : 0.0F;
     }
 
     public float getLitProgress() {
@@ -123,7 +114,7 @@ public class OFDeviceMenu extends AbstractContainerMenu {
             i = 200;
         }
 
-        return Mth.clamp((float) this.data.get(0) / (float) i, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(0) / (float) i, 0.0F, 1.0F);
     }
 
     public boolean isLit() {
@@ -134,7 +125,7 @@ public class OFDeviceMenu extends AbstractContainerMenu {
         private final OFDeviceMenu menu;
 
         public FuelSlot(OFDeviceMenu ofDeviceMenu, Container inventory, int slotIndex, int x, int y) {
-            super(inventory, slotIndex, x, y);
+            super(inventory, slotIndex, x, y, Slot.Section.FUEL);
             this.menu = ofDeviceMenu;
         }
 
