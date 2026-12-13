@@ -14,9 +14,6 @@ public class OreFarmingDeviceConfig {
         public final ModConfigSpec.EnumValue<OFDeviceProcessingSpeed> deviceProcessingSpeed;
 
         Synced(ModConfigSpec.Builder builder) {
-            builder.comment("Server-side configuration for O.F.Device mod, synchronized from the server to clients.")
-                    .push("server");
-
             isCobblestoneFeederAvailable = builder
                     .comment(
                             "===========================================================",
@@ -67,8 +64,6 @@ public class OreFarmingDeviceConfig {
                             "  Options: HALF (x0.5), NORMAL (x1), DOUBLE (x2)",
                             "  Default: \"NORMAL\"")
                     .defineEnum("deviceProcessingSpeed", OFDeviceProcessingSpeed.NORMAL);
-
-            builder.pop();
         }
 
         public boolean isCobblestoneFeederAvailable() {
