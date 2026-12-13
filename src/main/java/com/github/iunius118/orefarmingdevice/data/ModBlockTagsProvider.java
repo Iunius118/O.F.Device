@@ -1,6 +1,5 @@
 package com.github.iunius118.orefarmingdevice.data;
 
-import com.github.iunius118.orefarmingdevice.OreFarmingDevice;
 import com.github.iunius118.orefarmingdevice.tags.ModTags;
 import com.github.iunius118.orefarmingdevice.world.level.block.ModBlocks;
 import net.minecraft.core.HolderLookup;
@@ -17,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider, OreFarmingDevice.MOD_ID);
+        super(packOutput, lookupProvider);
     }
 
     @Override

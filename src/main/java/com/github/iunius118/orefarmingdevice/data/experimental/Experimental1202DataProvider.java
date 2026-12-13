@@ -2,9 +2,7 @@ package com.github.iunius118.orefarmingdevice.data.experimental;
 
 import com.github.iunius118.orefarmingdevice.OreFarmingDevice;
 import com.github.iunius118.orefarmingdevice.loot.OFDeviceLootTables;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.data.metadata.PackMetadataGenerator;
@@ -20,7 +18,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
@@ -31,24 +28,15 @@ public class Experimental1202DataProvider {
     private final static String PACK_PATH = "experimental_1202";
     private final static Identifier PACK_ID = OreFarmingDevice.makeId(PACK_PATH);
     private final static String PACK_NAME = "O.F.Device Experimental 1202";
+    private final static String PACK_DESCRIPTION = "O.F.Device - experimental data pack 1.20.2";
 
     private Experimental1202DataProvider() {}
 
     public static void addProviders(final GatherDataEvent.Client event) {
-        var dataGenerator = event.getGenerator();
-        var packOutput = new PackOutput(dataGenerator.getPackOutput().getOutputFolder().resolve(PACK_PATH));
-        var worldLookupProvider = event.getWorldLookupProvider();
-        var reloadableLookupProvider = event.getReloadableLookupProvider();
-        var packGenerator = dataGenerator.getBuiltinDatapack(true, PACK_PATH);
-
-        packGenerator.addProvider(o -> PackMetadataGenerator.forFeaturePack(packOutput, Component.literal("O.F.Device - experimental data pack 1.20.2")));
-
-        var builder = new RegistrySetBuilder()
+        var packGenerator = event.subpack(PACK_PATH, g -> g.gatherFor(OreFarmingDevice.MOD_ID)
                 // Register reloadable data providers
-                .add(Registries.LOOT_TABLE, createLootTableProvider());
-        var builtinEntriesProvider = DatapackBuiltinEntriesProvider.forReloadableLayer(packOutput, PACK_PATH,
-                worldLookupProvider, reloadableLookupProvider, builder, Set.of(OreFarmingDevice.MOD_ID));
-        packGenerator.addProvider(o -> builtinEntriesProvider);
+                .add(Registries.LOOT_TABLE, createLootTableProvider()));
+        packGenerator.addProvider(o -> PackMetadataGenerator.forFeaturePack(o, Component.literal(PACK_DESCRIPTION)));
     }
 
     public static void addPackFinders(final AddPackFindersEvent event) {

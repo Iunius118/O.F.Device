@@ -14,14 +14,13 @@ public class ModLanguageProvider extends LanguageProvider {
     public final TranslatedNameProvider translatedNameProvider;
 
     public ModLanguageProvider(PackOutput packOutput, String locale, TranslatedNameProvider translatedNameProvider) {
-        super(packOutput, OreFarmingDevice.MOD_ID, locale);
+        super(packOutput, locale);
         this.translatedNameProvider = translatedNameProvider;
     }
 
     public static void addProviders(GatherDataEvent event) {
-        var packOutput = event.getGenerator().getPackOutput();
-        event.addProvider(new ModLanguageProvider(packOutput, "en_us", new TranslatedNameProvider()));
-        event.addProvider(new ModLanguageProvider(packOutput, "ja_jp", new JaJpNameProvider()));
+        event.addProvider(o -> new ModLanguageProvider(o, "en_us", new TranslatedNameProvider()));
+        event.addProvider(o -> new ModLanguageProvider(o, "ja_jp", new JaJpNameProvider()));
     }
 
     // en_us

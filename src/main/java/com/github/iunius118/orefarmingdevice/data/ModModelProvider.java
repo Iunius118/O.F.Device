@@ -1,6 +1,5 @@
 package com.github.iunius118.orefarmingdevice.data;
 
-import com.github.iunius118.orefarmingdevice.OreFarmingDevice;
 import com.github.iunius118.orefarmingdevice.world.item.ModItems;
 import com.github.iunius118.orefarmingdevice.world.level.block.CobblestoneDeviceBlock;
 import com.github.iunius118.orefarmingdevice.world.level.block.ModBlocks;
@@ -20,7 +19,7 @@ import net.minecraft.world.item.BlockItem;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
-        super(output, OreFarmingDevice.MOD_ID);
+        super(output);
     }
 
     @Override

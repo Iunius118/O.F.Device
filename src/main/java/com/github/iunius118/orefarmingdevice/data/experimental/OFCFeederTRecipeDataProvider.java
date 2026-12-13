@@ -4,10 +4,8 @@ import com.github.iunius118.orefarmingdevice.OreFarmingDevice;
 import com.github.iunius118.orefarmingdevice.world.item.ModItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -22,7 +20,6 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
@@ -32,24 +29,15 @@ public class OFCFeederTRecipeDataProvider {
     private final static String PACK_PATH = "feeder_t_recipes";
     private final static Identifier PACK_ID = OreFarmingDevice.makeId(PACK_PATH);
     private final static String PACK_NAME = "O.F.Device Feeder T Recipes";
+    private final static String PACK_DESCRIPTION = "O.F.Device - OF C Feeder T recipes";
 
     private OFCFeederTRecipeDataProvider() {}
 
     public static void addProviders(final GatherDataEvent.Client event) {
-        var dataGenerator = event.getGenerator();
-        var packOutput = new PackOutput(dataGenerator.getPackOutput().getOutputFolder().resolve(PACK_PATH));
-        var worldLookupProvider = event.getWorldLookupProvider();
-        var reloadableLookupProvider = event.getReloadableLookupProvider();
-        var packGenerator = dataGenerator.getBuiltinDatapack(true, PACK_PATH);
-
-        packGenerator.addProvider(o -> PackMetadataGenerator.forFeaturePack(packOutput, Component.literal("O.F.Device - OF C Feeder T recipes")));
-
-        var builder = new RegistrySetBuilder()
+        var packGenerator = event.subpack(PACK_PATH, g -> g.gatherFor(OreFarmingDevice.MOD_ID)
                 // Register reloadable data providers
-                .add(FeederTRecipeProvider.create());
-        var builtinEntriesProvider = DatapackBuiltinEntriesProvider.forReloadableLayer(packOutput, "reloadable",
-                worldLookupProvider, reloadableLookupProvider, builder, Set.of(OreFarmingDevice.MOD_ID));
-        packGenerator.addProvider(o -> builtinEntriesProvider);
+                .add(FeederTRecipeProvider.create()));
+        packGenerator.addProvider(o -> PackMetadataGenerator.forFeaturePack(o, Component.literal(PACK_DESCRIPTION)));
     }
 
     public static void addPackFinders(final AddPackFindersEvent event) {
