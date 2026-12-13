@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [16.0.0 NeoForge]
+### Changed
+- Port to 26.4.
+- Require NeoForge 26.4.0.25-beta+.
+- Renew mod config file and rename it to `orefarmingdevice-synced.toml`.
+
 ## [15.0.2 NeoForge]
 ### Changed
 - Require NeoForge 26.3.0.76+.

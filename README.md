@@ -15,7 +15,7 @@ O.F.Device is a Minecraft mod to add devices for farming ores.
 
 ## Description
 
-Version 15.0.2
+Version 16.0.0
 
 ### OF Device (ＯＦ装置)
 
@@ -219,7 +219,7 @@ OF C Feeder T -> OF C Feeder II
 
 The default config file is saved to the following path:
 
-- `<instance_path>/config/orefarmingdevice-server.toml`
+- `<instance_path>/config/orefarmingdevice-synced.toml`
 
 Restart the game when you change the config. In multiplayer mode, server-side config will be used.
 

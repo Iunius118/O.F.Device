@@ -1,7 +1,7 @@
 # Cheatsheet
 
 [O.F.Device (Ore Farming Device)](https://github.com/Iunius118/O.F.Device)
-Version 15.0.2
+Version 16.0.0
 
 ## Blocks
 
@@ -91,7 +91,7 @@ Version 15.0.2
 
 The default config file is saved to the following path:
 
-- `<instance_path>/config/orefarmingdevice-server.toml`
+- `<instance_path>/config/orefarmingdevice-synced.toml`
 
 Restart the game when you change the config. In multiplayer mode, server-side config will be used.
 
