@@ -1,7 +1,7 @@
 package com.github.iunius118.orefarmingdevice.common;
 
 import com.github.iunius118.orefarmingdevice.OreFarmingDevice;
-import com.github.iunius118.orefarmingdevice.inventory.ModMenuTypes;
+import com.github.iunius118.orefarmingdevice.inventory.ModMenuTypeRegistry;
 import com.github.iunius118.orefarmingdevice.world.item.ModCreativeModeTabs;
 import com.github.iunius118.orefarmingdevice.world.item.ModItemRegistry;
 import com.github.iunius118.orefarmingdevice.world.item.crafting.DeviceProcessingRecipe;
@@ -78,12 +78,7 @@ public class RegisterEventHandler {
     }
 
     private static void registerMenuTypes(IEventBus modEventBus) {
-        var menuTypeRegister = DeferredRegister.create(Registries.MENU, OreFarmingDevice.MOD_ID);
-
-        menuTypeRegister.register("device", () -> ModMenuTypes.DEVICE);
-        menuTypeRegister.register("cobblestone_device", () -> ModMenuTypes.COBBLESTONE_DEVICE);
-
-        menuTypeRegister.register(modEventBus);
+        ModMenuTypeRegistry.register(modEventBus);
     }
 
     private static void registerCreativeModeTabs(IEventBus modEventBus) {
