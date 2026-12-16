@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [16.0.0 Forge]
+### Changed
+- Port to 26.4.
+- Require Forge 67.0.6+.
+- Renew mod config.
+
 ## [15.0.0 Forge]
 ### Added
 - Block tag `orefarmingdevice:devices`.
