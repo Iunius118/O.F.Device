@@ -14,10 +14,7 @@ public class OreFarmingDeviceConfig {
         public final BooleanValue isFarmingEfficiencyEnabled;
         public final EnumValue<OFDeviceProcessingSpeed> deviceProcessingSpeed;
 
-
         Server(ForgeConfigSpec.Builder builder) {
-            builder.comment("O.F.Device's game server-side settings.").push("server");
-
             isCobblestoneFeederAvailable = builder
                     .comment("===========================================================",
                             "isCobblestoneFeederAvailable as boolean",
@@ -63,8 +60,6 @@ public class OreFarmingDeviceConfig {
                             "  Options: HALF (x0.5), NORMAL (x1), DOUBLE (x2)",
                             "  Default: \"NORMAL\"")
                     .defineEnum("deviceProcessingSpeed", OFDeviceProcessingSpeed.NORMAL);
-
-            builder.pop();
         }
 
         public boolean isCobblestoneFeederAvailable() {
