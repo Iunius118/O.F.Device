@@ -12,7 +12,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -119,13 +118,13 @@ public class OFDeviceBlockEntity extends AbstractFurnaceBlockEntity {
     @Override
     public void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        farmingEfficiency = Mth.clamp(input.getFloatOr(KEY_EFFICIENCY, 0F), 0F, MAX_EFFICIENCY);
+        farmingEfficiency = Math.clamp(input.getFloatOr(KEY_EFFICIENCY, 0F), 0F, MAX_EFFICIENCY);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        output.putFloat(KEY_EFFICIENCY, Mth.clamp(farmingEfficiency, 0F, MAX_EFFICIENCY));
+        output.putFloat(KEY_EFFICIENCY, Math.clamp(farmingEfficiency, 0F, MAX_EFFICIENCY));
     }
 
     public static void serverTick(ServerLevel level, BlockPos blockPos, BlockState blockState, OFDeviceBlockEntity device) {
@@ -177,7 +176,7 @@ public class OFDeviceBlockEntity extends AbstractFurnaceBlockEntity {
             }
         } else if (!device.isLit() && device.cookingTimer > 0) {
             // Fire went out before the process was complete
-            device.cookingTimer = Mth.clamp(device.cookingTimer - 2, 0, device.cookingTotalTime);
+            device.cookingTimer = Math.clamp(device.cookingTimer - 2, 0, device.cookingTotalTime);
         }
 
         if (isLitOld != device.isLit()) {
@@ -214,7 +213,7 @@ public class OFDeviceBlockEntity extends AbstractFurnaceBlockEntity {
         AABB aabb = new AABB(blockPos).inflate(2.0, 1.0, 2.0);
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, aabb);
         int size = entities.size();
-        farmingEfficiency = Mth.clamp(size, 0F, MAX_EFFICIENCY);
+        farmingEfficiency = Math.clamp(size, 0F, MAX_EFFICIENCY);
     }
 
     public OFDeviceLootTables findLootTable(ItemStack stack) {

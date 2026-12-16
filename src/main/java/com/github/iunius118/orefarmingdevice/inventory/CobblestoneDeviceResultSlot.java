@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class CobblestoneDeviceResultSlot extends Slot {
     public CobblestoneDeviceResultSlot(Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Slot.Section.RESULT);
     }
 
     @Override

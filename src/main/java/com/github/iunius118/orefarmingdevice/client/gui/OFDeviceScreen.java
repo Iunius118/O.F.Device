@@ -3,8 +3,8 @@ package com.github.iunius118.orefarmingdevice.client.gui;
 import com.github.iunius118.orefarmingdevice.OreFarmingDevice;
 import com.github.iunius118.orefarmingdevice.inventory.OFDeviceMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -26,20 +26,20 @@ public class OFDeviceScreen extends AbstractContainerScreen<OFDeviceMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float renderTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, renderTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int left = this.leftPos;
         int top = this.topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
         if (this.menu.isLit()) {
             // Render remaining burn time bar
             int litProgressHeight = Mth.ceil(this.menu.getLitProgress() * 30.0F);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_SPRITE, 8, 32, 0, 30 - litProgressHeight, left + 78, top + 28 + 30 - litProgressHeight, 8, litProgressHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_SPRITE, 8, 32, 0, 30 - litProgressHeight, left + 78, top + 28 + 30 - litProgressHeight, 8, litProgressHeight);
         }
 
         // Render smelting progress bar
         int burnProgressHeigh = Mth.ceil(this.menu.getBurnProgress() * 16.0F);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_PROGRESS_SPRITE, 16, 16, 0, 0, left + 108, top + 35, 16, burnProgressHeigh);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BURN_PROGRESS_SPRITE, 16, 16, 0, 0, left + 108, top + 35, 16, burnProgressHeigh);
     }
 }

@@ -34,6 +34,7 @@ public final class ModDataGenerator {
 
         // Client
         boolean includesClient = event.includeClient();
+        // Generate pack.mcmeta
         dataGenerator.addProvider(includesClient, new PackMetadataGenerator(packOutput)
                 .add(PackMetadataSection.SERVER_TYPE, new PackMetadataSection(
                         Component.literal("${mod_id} resources"),

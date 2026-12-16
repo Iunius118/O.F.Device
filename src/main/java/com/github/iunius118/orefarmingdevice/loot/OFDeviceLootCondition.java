@@ -2,7 +2,6 @@ package com.github.iunius118.orefarmingdevice.loot;
 
 import com.github.iunius118.orefarmingdevice.world.level.block.entity.OFDeviceBlockEntity;
 import com.github.iunius118.orefarmingdevice.world.level.block.entity.OFDeviceType;
-import net.minecraft.util.Mth;
 
 import java.util.Arrays;
 import java.util.function.Predicate;
@@ -35,7 +34,7 @@ public enum OFDeviceLootCondition {
 
     public static OFDeviceLootCondition fromInt(int i) {
         OFDeviceLootCondition[] values = values();
-        return values[Mth.clamp(i, 0, values.length - 1)];
+        return values[Math.clamp(i, 0, values.length - 1)];
     }
 
     public int toInt() {
