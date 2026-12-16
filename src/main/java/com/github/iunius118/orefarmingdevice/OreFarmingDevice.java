@@ -1,6 +1,6 @@
 package com.github.iunius118.orefarmingdevice;
 
-import com.github.iunius118.orefarmingdevice.client.ClientModEventHandler;
+import com.github.iunius118.orefarmingdevice.client.OreFarmingDeviceClient;
 import com.github.iunius118.orefarmingdevice.common.RegisterEventHandler;
 import com.github.iunius118.orefarmingdevice.config.OreFarmingDeviceConfig;
 import com.github.iunius118.orefarmingdevice.data.ModDataGenerator;
@@ -12,7 +12,6 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
@@ -43,9 +42,9 @@ public class OreFarmingDevice {
         // Register game test handlers
         ModGameTest.register(modBusGroup);
 
-        // Register client-side mod event handler
+        // Init client-side
         if (FMLEnvironment.dist.isClient()) {
-            FMLClientSetupEvent.getBus(modBusGroup).addListener(ClientModEventHandler::setup);
+            OreFarmingDeviceClient.initClient(context);
         }
     }
 
